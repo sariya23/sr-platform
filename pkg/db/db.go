@@ -3,7 +3,6 @@ package db
 import (
 	"context"
 	"fmt"
-	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -13,8 +12,6 @@ type Database struct {
 }
 
 func NewConnection(ctx context.Context, dbURL string) (*Database, error) {
-	ctx, cancel := context.WithTimeout(ctx, time.Second*4)
-	defer cancel()
 	conn, err := pgxpool.New(ctx, dbURL)
 	if err != nil {
 		return nil, fmt.Errorf("cannot connect to db with URL: %s, with error: %v", dbURL, err)
